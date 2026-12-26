@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover Ghanaian favourites at AninakWah Kitchen: smoky jollof, fresh grilled tilapia, and a warm seat at our table in Accra.">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>AninakWah Kitchen | Ghanaian Food & Hospitality</title>
+  <style>
+    :root {
+      --ink: #1b2820;
+      --muted: #69746c;
+      --cream: #f5f2e9;
+      --paper: #fffdf8;
+      --green: #183c2c;
+      --lime: #e4d39a;
+      --orange: #c96e42;
+      --line: rgba(34, 58, 43, .12);
+      --glass: rgba(255, 255, 255, .68);
+      --shadow: 0 24px 70px rgba(24, 45, 33, .13);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: radial-gradient(ellipse at 12% 8%, rgba(228,211,154,.2), transparent 28rem), var(--paper); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, calc(100% - 48px)); margin: auto; }
+    header { position: sticky; top: 12px; z-index: 10; margin-bottom: -88px; }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 22px; border: 1px solid rgba(255,255,255,.76); border-radius: 22px; background: rgba(255,253,248,.72); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%); box-shadow: 0 12px 40px rgba(25,46,34,.09); }
+    .brand { font-family: Georgia, serif; font-size: 1.32rem; font-weight: 700; letter-spacing: -.045em; white-space: nowrap; }
+    .brand span { color: var(--orange); }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: .88rem; color: #4e574f; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--orange); }
+    .button { display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 13px 21px; background: var(--green); color: white; font-weight: 700; cursor: pointer; transition: transform .2s, background .2s, box-shadow .2s; box-shadow: 0 8px 20px rgba(24,60,44,.2); }
+    .button:hover { background: #24543d; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(24,60,44,.26); }
+    .button.light { color: white; border-color: rgba(255,255,255,.48); background: rgba(255,255,255,.16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: none; }
+    .button.light:hover { background: rgba(255,255,255,.26); }
+    .menu-toggle { display: none; border: 0; background: none; font-size: 1.6rem; cursor: pointer; color: var(--green); }
+    .hero { min-height: 760px; padding: 176px 0 86px; overflow: hidden; background: linear-gradient(112deg, rgba(13,34,24,.9) 0%, rgba(18,39,28,.75) 42%, rgba(22,37,28,.15) 100%), url('restaurant-images/ghana-jollof.jfif') center 48%/cover; color: white; }
+    .hero-grid { display: grid; grid-template-columns: 1.06fr .94fr; align-items: center; gap: 46px; }
+    .eyebrow { color: var(--orange); font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .hero .eyebrow { color: var(--lime); }
+    h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; line-height: 1.08; }
+    h1 { max-width: 650px; margin: 18px 0 22px; font-size: clamp(3.25rem, 7vw, 6.3rem); letter-spacing: -.065em; }
+    h1 em { color: var(--lime); font-weight: 400; }
+    .hero p { max-width: 510px; color: rgba(255,255,255,.82); font-size: 1.05rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-image { min-height: 425px; border: 1px solid rgba(255,255,255,.52); border-radius: 34px; background: linear-gradient(145deg, rgba(255,255,255,.15), rgba(255,255,255,.02)), url('restaurant-images/ghana-special.jfif') center/cover; box-shadow: 0 28px 80px rgba(0,0,0,.27); position: relative; }
+    .image-note { position: absolute; right: 18px; bottom: 18px; left: 18px; width: fit-content; max-width: calc(100% - 36px); padding: 14px 18px; border: 1px solid rgba(255,255,255,.55); border-radius: 17px; background: rgba(255,255,255,.76); color: var(--ink); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); font-family: Georgia, serif; font-size: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+    section { padding: 96px 0; scroll-margin-top: 90px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 36px; }
+    h2 { font-size: clamp(2.3rem, 4vw, 3.4rem); margin: 10px 0 0; letter-spacing: -.04em; }
+    .section-head p { max-width: 420px; color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: center; }
+    .about-photo { height: 450px; border: 1px solid rgba(255,255,255,.8); border-radius: 30px; background: url('restaurant-images/ghana-dish.jfif') center/cover; box-shadow: var(--shadow); }
+    .about-copy p { color: var(--muted); }
+    .stats { display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px; }
+    .stat strong { display: block; color: var(--green); font: 700 1.7rem Georgia, serif; }
+    .stat span { color: var(--muted); font-size: .82rem; }
+    .menu-section { background: linear-gradient(135deg, rgba(228,211,154,.18), transparent 60%), var(--cream); }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .dish { background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.85); border-radius: 22px; padding: 25px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 10px 34px rgba(38,54,41,.055); transition: transform .2s, box-shadow .2s; }
+    .dish:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(38,54,41,.1); }
+    .dish-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+    .dish h3 { font-size: 1.35rem; margin: 0; }
+    .price { color: var(--orange); font-weight: 800; white-space: nowrap; }
+    .dish p { color: var(--muted); font-size: .92rem; margin: 12px 0 0; }
+    .tag { display: inline-block; margin-top: 18px; padding: 5px 10px; border: 1px solid rgba(24,60,44,.1); border-radius: 99px; background: rgba(228,211,154,.28); color: var(--green); font-size: .69rem; font-weight: 800; letter-spacing: .04em; }
+    .gallery { display: grid; grid-template-columns: 1.2fr .8fr .8fr; grid-template-rows: 210px 210px; gap: 14px; }
+    .gallery div { border: 1px solid rgba(255,255,255,.85); border-radius: 22px; background-position: center; background-size: cover; box-shadow: 0 12px 32px rgba(27,40,32,.09); }
+    .gallery div:first-child { grid-row: span 2; background-image: url('restaurant-images/ghana-jollof.jfif'); }
+    .gallery div:nth-child(2) { background-image: url('restaurant-images/ghana-meals-1.jfif'); }
+    .gallery div:nth-child(3) { background-image: url('restaurant-images/ghana-meals-2.jfif'); }
+    .gallery div:nth-child(4) { background-image: url('restaurant-images/ghana-special.jfif'); }
+    .gallery div:nth-child(5) { background-image: url('restaurant-images/ghana-dish.jfif'); }
+    .reservation { background: radial-gradient(ellipse at 90% 10%, rgba(228,211,154,.16), transparent 28rem), var(--green); color: white; }
+    .reservation-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 55px; align-items: center; }
+    .reservation .eyebrow { color: var(--lime); }
+    .reservation h2 { color: white; }
+    .reservation p { color: #d5dfd6; }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; border: 1px solid rgba(255,255,255,.75); background: rgba(255,255,255,.83); color: var(--ink); border-radius: 24px; padding: 27px; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 24px 60px rgba(0,0,0,.17); }
+    label { display: block; font-size: .8rem; font-weight: 700; margin-bottom: 6px; }
+    input, select, textarea { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 12px; font: inherit; background: rgba(255,255,255,.8); color: var(--ink); }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(201,110,66,.38); border-color: var(--orange); }
+    .field.full { grid-column: 1 / -1; }
+    form button { grid-column: 1 / -1; margin-top: 4px; }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .contact-card { padding: 25px; border: 1px solid rgba(255,255,255,.9); background: var(--glass); border-radius: 22px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 12px 34px rgba(38,54,41,.06); }
+    .contact-card h3 { margin: 0 0 10px; font-size: 1.25rem; }
+    .contact-card p { margin: 0; color: var(--muted); }
+    footer { background: #14291e; color: #eaf0e8; padding: 30px 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    footer p { margin: 0; color: #b9c6ba; font-size: .88rem; }
+    .notice { grid-column: 1 / -1; margin: 0; color: var(--green); font-size: .9rem; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 30px, 560px); }
+      header { top: 8px; margin-bottom: -78px; }
+      .nav { min-height: 64px; padding: 0 16px; border-radius: 18px; }
+      .nav-links { display: none; position: absolute; top: 73px; left: 0; right: 0; padding: 20px; background: rgba(255,253,248,.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); flex-direction: column; border: 1px solid rgba(255,255,255,.86); border-radius: 18px; box-shadow: var(--shadow); }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
+      .nav .button { display: none; }
+      .hero { min-height: auto; padding: 142px 0 62px; background-position: 57% center; }
+      .hero-grid, .about-grid, .reservation-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero-image { min-height: 330px; }
+      section { padding: 68px 0; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 15px; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 170px 145px 145px; gap: 10px; }
+      .gallery div:first-child { grid-row: span 2; }
+      form { grid-template-columns: 1fr; }
+      .field.full, form button, .notice { grid-column: auto; }
+      .stats { gap: 18px 24px; }
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: clamp(3rem, 15vw, 4.5rem); }
+      .menu-grid { grid-template-columns: 1fr; }
+      .dish { padding: 21px; }
+      .about-photo { height: 330px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home">AninakWah<span>.</span>Kitchen</a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">Our Story</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="button" href="#reserve">Book a Table</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">A little Ghana on every plate</div>
+          <h1>Come for the jollof.<br><em>Stay for the love.</em></h1>
+          <p>From smoky party jollof to fire-kissed tilapia, discover the bold, comforting flavours of Ghana — made fresh and served with heart in Accra.</p>
+          <div class="hero-actions">
+            <a class="button" href="#menu">Explore the Menu</a>
+            <a class="button light" href="#reserve">Reserve a Table</a>
+          </div>
+        </div>
+        <div class="hero-image" role="img" aria-label="A close-up of Ghanaian jollof rice with grilled beef">
+          <div class="image-note">Fresh from our kitchen, full of Ghanaian soul.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-photo" role="img" aria-label="A colourful Ghanaian meal prepared with traditional flavours"></div>
+        <div class="about-copy">
+          <div class="eyebrow">Rooted in Ghana, made for sharing</div>
+          <h2>Our table is your table.</h2>
+          <p>At AninakWah Kitchen, we celebrate the dishes that bring us home: the deep spice of a good stew, the comfort of waakye, and jollof worth gathering for. Every plate is prepared with local flavour and plenty of heart.</p>
+          <p>Come by for a relaxed lunch, a family dinner, or a little taste of Ghanaian hospitality. There's always room for one more.</p>
+          <div class="stats">
+            <div class="stat"><strong>Local</strong><span>Ghanaian flavours</span></div>
+            <div class="stat"><strong>Fresh</strong><span>Made to order</span></div>
+            <div class="stat"><strong>Warm</strong><span>Akwaaba, always</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">Straight from our kitchen</div><h2>Ghanaian favourites</h2></div>
+          <p>A few of the dishes we love to share. Prices are samples — please confirm the final menu with the restaurant.</p>
+        </div>
+        <div class="menu-grid">
+          <article class="dish"><div class="dish-top"><h3>Jollof & Grilled Chicken</h3><span class="price">GH₵ 85</span></div><p>Smoky tomato jollof, flame-grilled chicken, and a fresh side salad.</p><span class="tag">GHANAIAN CLASSIC</span></article>
+          <article class="dish"><div class="dish-top"><h3>Waakye Special</h3><span class="price">GH₵ 95</span></div><p>Rice and beans with savoury sides, shito, and a generous helping of flavour.</p><span class="tag">A LOCAL FAVOURITE</span></article>
+          <article class="dish"><div class="dish-top"><h3>Grilled Tilapia & Banku</h3><span class="price">GH₵ 110</span></div><p>Whole tilapia seasoned with Ghanaian spices, served with banku and pepper.</p><span class="tag">FROM THE GRILL</span></article>
+          <article class="dish"><div class="dish-top"><h3>Red Red & Fried Plantain</h3><span class="price">GH₵ 65</span></div><p>Slow-simmered black-eyed peas in palm oil stew with sweet, golden fried plantain.</p><span class="tag">COMFORT FOOD</span></article>
+          <article class="dish"><div class="dish-top"><h3>Fufu & Groundnut Soup</h3><span class="price">GH₵ 100</span></div><p>Hand-pounded fufu with rich, nutty groundnut soup and your choice of protein.</p><span class="tag">HEARTY & HOMELY</span></article>
+          <article class="dish"><div class="dish-top"><h3>Kelewele</h3><span class="price">GH₵ 45</span></div><p>Ripe plantain tossed in ginger, pepper, and warm spices, then crisped to perfection.</p><span class="tag">A LITTLE SOMETHING</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">Flavours worth seeing</div><h2>A little taste of Ghana.</h2></div><p>Jollof, beloved local dishes, and plenty of colour — take a peek at what's cooking.</p></div>
+        <div class="gallery" aria-label="Gallery of Ghanaian food">
+          <div role="img" aria-label="Ghanaian jollof rice with grilled beef"></div>
+          <div role="img" aria-label="A selection of Ghanaian meals"></div>
+          <div role="img" aria-label="Ghanaian food and local favourites"></div>
+          <div role="img" aria-label="A freshly prepared Ghanaian special"></div>
+          <div role="img" aria-label="A colourful Ghanaian dish"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reservation" id="reserve">
+      <div class="container reservation-grid">
+        <div><div class="eyebrow">Save your seat</div><h2>Come hungry.</h2><p>Planning a lunch, dinner, or special occasion? Send a reservation request and we'll be in touch to confirm your table.</p><p><strong>Phone:</strong> +233 XX XXX XXXX<br><strong>Email:</strong> hello@aninakwahkitchen.com</p></div>
+        <form id="reservationForm">
+          <div class="field"><label for="guestName">Your name</label><input id="guestName" name="name" placeholder="Full name" required></div>
+          <div class="field"><label for="guestPhone">Phone number</label><input id="guestPhone" name="phone" type="tel" placeholder="+233 ..." required></div>
+          <div class="field"><label for="guestDate">Date</label><input id="guestDate" name="date" type="date" required></div>
+          <div class="field"><label for="guestTime">Time</label><select id="guestTime" name="time" required><option value="">Choose a time</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option></select></div>
+          <div class="field full"><label for="guestCount">Number of guests</label><select id="guestCount" name="guests"><option>1 guest</option><option selected>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6+ guests</option></select></div>
+          <button class="button" type="submit">Send Reservation Request</button>
+          <p class="notice" id="formNotice" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">Akwaaba — you're welcome</div><h2>Come join our table.</h2></div><p>Drop by for a taste of Ghanaian hospitality. Contact details below are placeholders and should be confirmed before visiting.</p></div>
+        <div class="contact-grid">
+          <div class="contact-card"><h3>Visit</h3><p>Restaurant address to be confirmed<br>Accra, Ghana</p></div>
+          <div class="contact-card"><h3>Opening hours</h3><p>Hours to be confirmed<br>Accra, Ghana</p></div>
+          <div class="contact-card"><h3>Get in touch</h3><p>+233 XX XXX XXXX<br>hello@aninakwahkitchen.com</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#home">AninakWah<span>.</span>Kitchen</a>
+      <p>© <span id="year"></span> AninakWah Kitchen. Ghanaian food, made with heart.</p>
+      <a href="#reserve">Plan your visit ↗</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('reservationForm').addEventListener('submit', event => {
+      event.preventDefault();
+      document.getElementById('formNotice').textContent =
+        'Thanks! This demo form is ready to connect to your email, WhatsApp, or booking system.';
+    });
+    const dateInput = document.getElementById('guestDate');
+    dateInput.min = new Date().toISOString().split('T')[0];
+  </script>
+</body>
+</html>
