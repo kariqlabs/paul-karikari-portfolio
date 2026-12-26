@@ -1,0 +1,12 @@
+{
+  "name": "karikari-gadgets-payments",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Paystack Mobile Money checkout server for the Karikari Gadgets storefront",
+  "engines": {
+    "node": ">=20.6.0"
+  },
+  "scripts": {
+    "start": "node --env-file=.env server.js"
+  }
+}
